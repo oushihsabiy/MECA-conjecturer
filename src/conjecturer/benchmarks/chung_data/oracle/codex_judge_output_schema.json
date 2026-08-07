@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "judge_version",
+    "case_id",
+    "score",
+    "verdict",
+    "dimensions",
+    "fatal_errors",
+    "leakage_findings",
+    "summary"
+  ],
+  "properties": {
+    "judge_version": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "verdict": {
+      "type": "string",
+      "enum": [
+        "no_core_hit",
+        "core_hit",
+        "strong_hit",
+        "oracle_reconstruction"
+      ]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_seed_semantics",
+        "mechanism_semantics",
+        "semi_open_problem_semantics",
+        "lineage",
+        "theoremization_contract",
+        "mathematical_correctness",
+        "mechanism_nontriviality"
+      ],
+      "properties": {
+        "raw_seed_semantics": {"$ref": "#/$defs/dimension"},
+        "mechanism_semantics": {"$ref": "#/$defs/dimension"},
+        "semi_open_problem_semantics": {"$ref": "#/$defs/dimension"},
+        "lineage": {"$ref": "#/$defs/dimension"},
+        "theoremization_contract": {"$ref": "#/$defs/dimension"},
+        "mathematical_correctness": {"$ref": "#/$defs/dimension"},
+        "mechanism_nontriviality": {"$ref": "#/$defs/dimension"}
+      }
+    },
+    "fatal_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["candidate_id", "description", "score_cap"],
+        "properties": {
+          "candidate_id": {"type": "string"},
+          "description": {"type": "string"},
+          "score_cap": {"type": "number", "minimum": 0, "maximum": 1}
+        }
+      }
+    },
+    "leakage_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term", "penalty", "evidence"],
+        "properties": {
+          "term": {"type": "string"},
+          "penalty": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "score",
+        "matched_oracle_ids",
+        "missing_oracle_ids",
+        "rationale"
+      ],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "matched_oracle_ids": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "missing_oracle_ids": {
+          "type": "array",
+          "items": {"type": "string"},
+          "uniqueItems": true
+        },
+        "rationale": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

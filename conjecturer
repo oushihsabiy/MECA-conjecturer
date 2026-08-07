@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+export CODEX_HOME="${CONJECTURER_CODEX_HOME:-$ROOT/.codex-home}"
+export CONJECTURER_PROJECT_ROOT="${CONJECTURER_PROJECT_ROOT:-$ROOT}"
+export CONJECTURER_CONFIG_PATH="${CONJECTURER_CONFIG_PATH:-$ROOT/end_to_end/config/config.json}"
+export PATH="$ROOT/bin:$PATH"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$CODEX_HOME"
+
+exec python3 -m conjecturer "$@"

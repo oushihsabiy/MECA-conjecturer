@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chung Mechanism Lineage Benchmark</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f5f1;
+      --surface: #ffffff;
+      --surface-muted: #edf0eb;
+      --ink: #202824;
+      --muted: #63706a;
+      --line: #cfd6d1;
+      --line-strong: #89958f;
+      --raw: #b94837;
+      --raw-soft: #fae8e3;
+      --mechanism: #087b73;
+      --mechanism-soft: #dff2ef;
+      --resolved: #b97912;
+      --resolved-soft: #fff0cf;
+      --extension: #346f94;
+      --extension-soft: #e2f0f8;
+      --mixed: #657a36;
+      --mixed-soft: #edf3dd;
+      --focus: #121815;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; background: var(--page); color: var(--ink); }
+
+    body { min-width: 320px; }
+
+    button, input, select { font: inherit; letter-spacing: 0; }
+
+    .app-header {
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) minmax(520px, auto);
+      align-items: end;
+      gap: 24px;
+      padding: 20px 24px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title-block h1 { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 720; }
+    .title-block p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: minmax(190px, 1fr) minmax(160px, .7fr) minmax(210px, 1.1fr);
+      gap: 10px;
+    }
+
+    .control { display: grid; gap: 5px; min-width: 0; }
+    .control label { color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .control input, .control select {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+      outline: none;
+    }
+    .control input:focus, .control select:focus { border-color: var(--mechanism); box-shadow: 0 0 0 2px rgba(8, 123, 115, .13); }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      min-height: calc(100vh - 98px);
+    }
+
+    .graph-pane { min-width: 0; border-right: 1px solid var(--line); background: var(--surface); }
+
+    .graph-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .column-key, .zoom-tools, .legend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .column-key { color: var(--muted); font-size: 12px; }
+    .column-key strong { color: var(--ink); }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .icon-button:hover { border-color: var(--line-strong); background: var(--surface-muted); }
+    .zoom-value { width: 48px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    .legend { color: var(--muted); font-size: 11px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .swatch { width: 10px; height: 10px; border: 2px solid currentColor; background: currentColor; }
+    .swatch.raw { color: var(--raw); }
+    .swatch.mechanism { color: var(--mechanism); }
+    .swatch.resolved { color: var(--resolved); }
+    .swatch.extension { color: var(--extension); }
+    .swatch.mixed { color: var(--mixed); }
+
+    .graph-viewport {
+      width: 100%;
+      height: calc(100vh - 147px);
+      min-height: 620px;
+      overflow: auto;
+      background-color: #fbfcfa;
+      background-image:
+        linear-gradient(#e9ede8 1px, transparent 1px),
+        linear-gradient(90deg, #e9ede8 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    #graph-svg { display: block; max-width: none; transform-origin: 0 0; }
+
+    .column-label { fill: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+    .column-count { fill: #8a958f; font-size: 11px; }
+
+    .edge { fill: none; stroke: #aeb8b2; stroke-width: 1.2; opacity: .5; transition: opacity .15s, stroke .15s, stroke-width .15s; }
+    .edge.supporting { stroke-dasharray: 5 5; stroke: #7793a3; }
+    .edge.active { opacity: .95; stroke: var(--focus); stroke-width: 2; }
+    .edge.dimmed { opacity: .08; }
+
+    .node { cursor: pointer; transition: opacity .15s; }
+    .node.dimmed { opacity: .18; }
+    .node rect { stroke-width: 1.5; filter: drop-shadow(0 2px 2px rgba(32, 40, 36, .08)); }
+    .node.raw rect { fill: var(--raw-soft); stroke: var(--raw); }
+    .node.mechanism rect { fill: var(--mechanism-soft); stroke: var(--mechanism); }
+    .node.problem.resolved rect { fill: var(--resolved-soft); stroke: var(--resolved); }
+    .node.problem.extension rect { fill: var(--extension-soft); stroke: var(--extension); }
+    .node.problem.mixed rect { fill: var(--mixed-soft); stroke: var(--mixed); }
+    .node.selected rect { stroke: var(--focus); stroke-width: 3; }
+
+    .node-content {
+      width: 100%;
+      height: 100%;
+      padding: 8px 11px;
+      overflow: hidden;
+      color: var(--ink);
+      pointer-events: none;
+    }
+    .node-id { display: block; margin-bottom: 3px; color: var(--muted); font-size: 10px; font-weight: 800; }
+    .node-title {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow-wrap: anywhere;
+    }
+
+    .details-pane {
+      min-width: 0;
+      background: var(--surface);
+      overflow: auto;
+      max-height: calc(100vh - 98px);
+      position: sticky;
+      top: 0;
+    }
+
+    .details-header { padding: 18px 18px 14px; border-bottom: 1px solid var(--line); }
+    .details-kicker { color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    .details-header h2 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; overflow-wrap: anywhere; }
+    .details-body { padding: 4px 18px 28px; }
+    .detail-section { padding: 14px 0; border-bottom: 1px solid #e4e8e4; }
+    .detail-section:last-child { border-bottom: 0; }
+    .detail-section h3 { margin: 0 0 7px; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .detail-section p { margin: 0; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+    .detail-section ul { margin: 0; padding-left: 18px; }
+    .detail-section li { margin: 5px 0; font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+
+    .formula-list { display: grid; gap: 6px; }
+    .formula {
+      display: block;
+      padding: 7px 8px;
+      border-left: 3px solid var(--mechanism);
+      background: var(--surface-muted);
+      color: #27332e;
+      font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .relation-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .relation-button {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      color: var(--ink);
+      padding: 5px 7px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .relation-button:hover { border-color: var(--mechanism); color: var(--mechanism); }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      border-left: 3px solid currentColor;
+      padding: 3px 7px;
+      background: var(--surface-muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .status-label.resolved { color: var(--resolved); }
+    .status-label.extension { color: var(--extension); }
+    .status-label.mixed { color: var(--mixed); }
+
+    @media (max-width: 1120px) {
+      .app-header { grid-template-columns: 1fr; align-items: start; }
+      .workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+      .legend { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .app-header { padding: 16px; gap: 16px; }
+      .filters { grid-template-columns: 1fr; }
+      .workspace { display: flex; flex-direction: column; }
+      .graph-pane { border-right: 0; }
+      .graph-viewport { height: 64vh; min-height: 470px; }
+      .details-pane { position: static; max-height: none; border-top: 1px solid var(--line); }
+      .column-key { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>Mechanism Lineage Benchmark</h1>
+      <p id="graph-summary">6 raw seeds · 9 mechanisms · 19 semi-open problems</p>
+    </div>
+    <div class="filters">
+      <div class="control">
+        <label for="raw-filter">Raw seed</label>
+        <select id="raw-filter"></select>
+      </div>
+      <div class="control">
+        <label for="status-filter">Oracle status</label>
+        <select id="status-filter">
+          <option value="all">All statuses</option>
+          <option value="paper_resolved">Paper resolved</option>
+          <option value="mechanism_supported_extension">Supported extension</option>
+          <option value="mixed">Mixed</option>
+        </select>
+      </div>
+      <div class="control">
+        <label for="search-input">Search</label>
+        <input id="search-input" type="search" placeholder="ID, title, formula, concept" autocomplete="off">
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="graph-pane" aria-label="Mechanism lineage graph">
+      <div class="graph-toolbar">
+        <div class="column-key"><strong>Raw seed</strong><span>→</span><strong>Mechanism</strong><span>→</span><strong>Semi-open problem</strong></div>
+        <div class="legend" aria-label="Legend">
+          <span class="legend-item"><i class="swatch raw"></i>Raw</span>
+          <span class="legend-item"><i class="swatch mechanism"></i>Mechanism</span>
+          <span class="legend-item"><i class="swatch resolved"></i>Resolved</span>
+          <span class="legend-item"><i class="swatch extension"></i>Extension</span>
+          <span class="legend-item"><i class="swatch mixed"></i>Mixed</span>
+        </div>
+        <div class="zoom-tools">
+          <button class="icon-button" id="zoom-out" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+          <span class="zoom-value" id="zoom-value">100%</span>
+          <button class="icon-button" id="zoom-in" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          <button class="icon-button" id="zoom-fit" type="button" title="Fit width" aria-label="Fit graph width">↺</button>
+        </div>
+      </div>
+      <div class="graph-viewport" id="graph-viewport">
+        <svg id="graph-svg" role="img" aria-label="Raw seed, mechanism, and semi-open problem dependency graph"></svg>
+      </div>
+    </section>
+
+    <aside class="details-pane" aria-live="polite">
+      <div class="details-header">
+        <div class="details-kicker" id="details-kicker"></div>
+        <h2 id="details-title"></h2>
+        <div id="details-status"></div>
+      </div>
+      <div class="details-body" id="details-body"></div>
+    </aside>
+  </main>
+
+  <script id="graph-data" type="application/json">__GRAPH_DATA__</script>
+  <script>
+    (() => {
+      const GRAPH = JSON.parse(document.getElementById('graph-data').textContent);
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.getElementById('graph-svg');
+      const viewport = document.getElementById('graph-viewport');
+      const rawFilter = document.getElementById('raw-filter');
+      const statusFilter = document.getElementById('status-filter');
+      const searchInput = document.getElementById('search-input');
+      const zoomValue = document.getElementById('zoom-value');
+      const rawById = new Map(GRAPH.raw_seeds.map(item => [item.id, item]));
+      const mechanismById = new Map(GRAPH.mechanisms.map(item => [item.id, item]));
+      const problemById = new Map(GRAPH.semi_open_problems.map(item => [item.id, item]));
+      const allById = new Map([...rawById, ...mechanismById, ...problemById]);
+      const typeById = new Map([
+        ...GRAPH.raw_seeds.map(item => [item.id, 'raw']),
+        ...GRAPH.mechanisms.map(item => [item.id, 'mechanism']),
+        ...GRAPH.semi_open_problems.map(item => [item.id, 'problem'])
+      ]);
+
+      let selectedId = '';
+      let zoom = 1;
+      let graphWidth = 1540;
+      let graphHeight = 1200;
+      let visibleIds = new Set();
+
+      rawFilter.innerHTML = '<option value="all">All raw seeds</option>' + GRAPH.raw_seeds
+        .map(item => `<option value="${item.id}">${item.id} · ${escapeHtml(item.display_title_zh || item.title)}</option>`)
+        .join('');
+
+      document.getElementById('graph-summary').textContent = `${GRAPH.counts.raw_seeds} raw seeds · ${GRAPH.counts.mechanisms} mechanisms · ${GRAPH.counts.semi_open_problems} semi-open problems`;
+
+      rawFilter.addEventListener('change', render);
+      statusFilter.addEventListener('change', render);
+      searchInput.addEventListener('input', render);
+      document.getElementById('zoom-out').addEventListener('click', () => setZoom(zoom - .1));
+      document.getElementById('zoom-in').addEventListener('click', () => setZoom(zoom + .1));
+      document.getElementById('zoom-fit').addEventListener('click', fitWidth);
+      window.addEventListener('resize', () => { if (window.innerWidth <= 820) fitWidth(); });
+
+      function render() {
+        const selection = collectVisible();
+        visibleIds = new Set([...selection.raws, ...selection.mechanisms, ...selection.problems].map(item => item.id));
+        if (selectedId && !visibleIds.has(selectedId)) selectedId = '';
+
+        graphHeight = Math.max(720, selection.problems.length * 82 + 130, selection.mechanisms.length * 98 + 130);
+        svg.setAttribute('viewBox', `0 0 ${graphWidth} ${graphHeight}`);
+        svg.replaceChildren();
+        appendDefinitions();
+
+        const rawPositions = distribute(selection.raws, 105, graphHeight - 60, 62);
+        const mechanismPositions = distribute(selection.mechanisms, 105, graphHeight - 60, 62);
+        const problemPositions = stack(selection.problems, 100, 74, 82);
+        const positions = new Map([
+          ...rawPositions.map(([item, y]) => [item.id, {x: 38, y, width: 300, height: 62}]),
+          ...mechanismPositions.map(([item, y]) => [item.id, {x: 515, y, width: 330, height: 62}]),
+          ...problemPositions.map(([item, y]) => [item.id, {x: 1010, y, width: 480, height: 74}])
+        ]);
+
+        appendColumnLabel('Raw seed', selection.raws.length, 38);
+        appendColumnLabel('Mechanism', selection.mechanisms.length, 515);
+        appendColumnLabel('Semi-open problem', selection.problems.length, 1010);
+
+        const active = lineageFor(selectedId);
+        appendEdges(selection, positions, active);
+        selection.raws.forEach(item => appendNode(item, 'raw', positions.get(item.id), active));
+        selection.mechanisms.forEach(item => appendNode(item, 'mechanism', positions.get(item.id), active));
+        selection.problems.forEach(item => appendNode(item, 'problem', positions.get(item.id), active));
+        updateSvgSize();
+        renderDetails();
+      }
+
+      function collectVisible() {
+        const selectedRaw = rawFilter.value;
+        const selectedStatus = statusFilter.value;
+        let raws = GRAPH.raw_seeds.filter(item => selectedRaw === 'all' || item.id === selectedRaw);
+        let rawIds = new Set(raws.map(item => item.id));
+        let problems = GRAPH.semi_open_problems.filter(item => rawIds.has(item.raw_seed_id) && (selectedStatus === 'all' || item.oracle_status === selectedStatus));
+        let problemIds = new Set(problems.map(item => item.id));
+        let mechanismIds = new Set();
+        raws.forEach(raw => raw.mechanism_ids.forEach(id => mechanismIds.add(id)));
+        problems.forEach(problem => {
+          mechanismIds.add(problem.primary_mechanism_id);
+          problem.supporting_mechanism_ids.forEach(id => mechanismIds.add(id));
+        });
+        let mechanisms = GRAPH.mechanisms.filter(item => mechanismIds.has(item.id));
+
+        const query = normalize(searchInput.value);
+        if (query) {
+          const direct = new Set([...raws, ...mechanisms, ...problems].filter(item => normalize(JSON.stringify(item)).includes(query)).map(item => item.id));
+          const closure = new Set(direct);
+          direct.forEach(id => lineageFor(id).forEach(linked => closure.add(linked)));
+          raws = raws.filter(item => closure.has(item.id));
+          mechanisms = mechanisms.filter(item => closure.has(item.id));
+          problems = problems.filter(item => closure.has(item.id));
+        }
+        return {raws, mechanisms, problems};
+      }
+
+      function appendDefinitions() {
+        const defs = svgElement('defs');
+        const marker = svgElement('marker', {id: 'arrow', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '6', markerHeight: '6', orient: 'auto-start-reverse'});
+        marker.append(svgElement('path', {d: 'M 0 0 L 10 5 L 0 10 z', fill: '#89958f'}));
+        defs.append(marker);
+        svg.append(defs);
+      }
+
+      function appendColumnLabel(label, count, x) {
+        const group = svgElement('g');
+        const name = svgElement('text', {x, y: 35, class: 'column-label'});
+        name.textContent = label;
+        const total = svgElement('text', {x, y: 53, class: 'column-count'});
+        total.textContent = `${count} visible`;
+        group.append(name, total);
+        svg.append(group);
+      }
+
+      function appendEdges(selection, positions, active) {
+        selection.raws.forEach(raw => raw.mechanism_ids.forEach(mechanismId => {
+          if (positions.has(mechanismId)) appendEdge(raw.id, mechanismId, 'primary', positions, active);
+        }));
+        selection.problems.forEach(problem => {
+          if (positions.has(problem.primary_mechanism_id)) appendEdge(problem.primary_mechanism_id, problem.id, 'primary', positions, active);
+          problem.supporting_mechanism_ids.forEach(mechanismId => {
+            if (positions.has(mechanismId)) appendEdge(mechanismId, problem.id, 'supporting', positions, active);
+          });
+        });
+      }
+
+      function appendEdge(fromId, toId, kind, positions, active) {
+        const from = positions.get(fromId);
+        const to = positions.get(toId);
+        const x1 = from.x + from.width;
+        const y1 = from.y + from.height / 2;
+        const x2 = to.x;
+        const y2 = to.y + to.height / 2;
+        const bend = Math.max(70, (x2 - x1) * .46);
+        const related = active.has(fromId) && active.has(toId);
+        const path = svgElement('path', {
+          d: `M ${x1} ${y1} C ${x1 + bend} ${y1}, ${x2 - bend} ${y2}, ${x2} ${y2}`,
+          class: `edge ${kind === 'supporting' ? 'supporting' : ''} ${selectedId && !related ? 'dimmed' : ''} ${related ? 'active' : ''}`,
+          'marker-end': 'url(#arrow)'
+        });
+        svg.append(path);
+      }
+
+      function appendNode(item, type, box, active) {
+        const statusClass = type === 'problem' ? statusClassFor(item.oracle_status) : '';
+        const isSelected = item.id === selectedId;
+        const isDimmed = selectedId && !active.has(item.id);
+        const group = svgElement('g', {
+          class: `node ${type} ${statusClass} ${isSelected ? 'selected' : ''} ${isDimmed ? 'dimmed' : ''}`,
+          transform: `translate(${box.x} ${box.y})`,
+          tabindex: '0',
+          role: 'button',
+          'aria-label': `${item.id} ${item.title}`
+        });
+        group.dataset.id = item.id;
+        group.append(svgElement('rect', {width: box.width, height: box.height, rx: '6'}));
+        const foreign = svgElement('foreignObject', {x: '0', y: '0', width: box.width, height: box.height});
+        const content = document.createElement('div');
+        content.setAttribute('xmlns', 'http://www.w3.org/1999/xhtml');
+        content.className = 'node-content';
+        const id = document.createElement('span');
+        id.className = 'node-id';
+        id.textContent = item.id;
+        const title = document.createElement('div');
+        title.className = 'node-title';
+        title.textContent = item.display_title_zh || item.title;
+        content.append(id, title);
+        foreign.append(content);
+        group.append(foreign);
+        group.addEventListener('click', () => selectNode(item.id));
+        group.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); selectNode(item.id); }
+        });
+        svg.append(group);
+      }
+
+      function selectNode(id) {
+        selectedId = id;
+        render();
+      }
+
+      function lineageFor(id) {
+        const active = new Set(id ? [id] : []);
+        const type = typeById.get(id);
+        if (type === 'raw') {
+          const raw = rawById.get(id);
+          raw.mechanism_ids.forEach(value => active.add(value));
+          GRAPH.semi_open_problems.filter(problem => problem.raw_seed_id === id).forEach(problem => active.add(problem.id));
+        } else if (type === 'mechanism') {
+          const mechanism = mechanismById.get(id);
+          mechanism.raw_seed_ids.forEach(value => active.add(value));
+          GRAPH.semi_open_problems.filter(problem => problem.primary_mechanism_id === id || problem.supporting_mechanism_ids.includes(id)).forEach(problem => active.add(problem.id));
+        } else if (type === 'problem') {
+          const problem = problemById.get(id);
+          active.add(problem.raw_seed_id);
+          active.add(problem.primary_mechanism_id);
+          problem.supporting_mechanism_ids.forEach(value => active.add(value));
+        }
+        return active;
+      }
+
+      function renderDetails() {
+        const item = allById.get(selectedId);
+        if (!item) {
+          document.getElementById('details-kicker').textContent = 'Benchmark graph';
+          document.getElementById('details-title').textContent = '6 raw seeds · 9 mechanisms · 19 problems';
+          document.getElementById('details-status').replaceChildren();
+          const body = document.getElementById('details-body');
+          body.replaceChildren();
+          addTextSection(body, 'Structure', '共享 mechanism 把多个 raw seed 与可证明、可证伪的 semi-open problem 连接成一张 DAG。');
+          addListSection(body, 'Oracle status', [
+            'Paper resolved: 论文直接给出证明。',
+            'Mechanism-supported extension: 机制自然支持、论文未完整解决。',
+            'Mixed: 已解决核心加可继续推进的锐性或分类问题。'
+          ]);
+          return;
+        }
+        const type = typeById.get(selectedId);
+        document.getElementById('details-kicker').textContent = type === 'raw' ? 'Raw seed' : type === 'mechanism' ? 'Mechanism' : 'Semi-open problem';
+        document.getElementById('details-title').textContent = `${item.id} · ${item.display_title_zh || item.title}`;
+        const statusRoot = document.getElementById('details-status');
+        statusRoot.replaceChildren();
+        if (type === 'problem') {
+          const label = document.createElement('span');
+          label.className = `status-label ${statusClassFor(item.oracle_status)}`;
+          label.textContent = statusLabel(item.oracle_status);
+          statusRoot.append(label);
+        }
+        const body = document.getElementById('details-body');
+        body.replaceChildren();
+        if (type === 'raw') renderRawDetails(body, item);
+        if (type === 'mechanism') renderMechanismDetails(body, item);
+        if (type === 'problem') renderProblemDetails(body, item);
+      }
+
+      function renderRawDetails(root, item) {
+        addTextSection(root, 'Research direction', item.summary);
+        addRelations(root, 'Mechanisms', item.mechanism_ids);
+        addRelations(root, 'Semi-open problems', item.problem_ids);
+      }
+
+      function renderMechanismDetails(root, item) {
+        addTextSection(root, 'Statement', item.statement);
+        addTextSection(root, 'Proof object', item.proof_object);
+        addTextSection(root, 'Key move', item.key_move);
+        addFormulaSection(root, item.equations);
+        addRelations(root, 'Raw seeds', item.raw_seed_ids);
+        const problems = GRAPH.semi_open_problems.filter(problem => problem.primary_mechanism_id === item.id || problem.supporting_mechanism_ids.includes(item.id)).map(problem => problem.id);
+        addRelations(root, 'Theoremized problems', problems);
+      }
+
+      function renderProblemDetails(root, item) {
+        addTextSection(root, 'Target question', item.statement);
+        addListSection(root, 'Assumptions', item.assumptions);
+        addListSection(root, 'Target conclusion', item.target_conclusion);
+        addListSection(root, 'Allowed outcomes', item.allowed_outcomes);
+        addRelations(root, 'Raw seed', [item.raw_seed_id]);
+        addRelations(root, 'Primary mechanism', [item.primary_mechanism_id]);
+        if (item.supporting_mechanism_ids.length) addRelations(root, 'Supporting mechanisms', item.supporting_mechanism_ids);
+      }
+
+      function addTextSection(root, title, text) {
+        const section = detailSection(title);
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        section.append(paragraph);
+        root.append(section);
+      }
+
+      function addListSection(root, title, items) {
+        const section = detailSection(title);
+        const list = document.createElement('ul');
+        items.forEach(text => { const li = document.createElement('li'); li.textContent = text; list.append(li); });
+        section.append(list);
+        root.append(section);
+      }
+
+      function addFormulaSection(root, formulas) {
+        const section = detailSection('Core equations');
+        const list = document.createElement('div');
+        list.className = 'formula-list';
+        formulas.forEach(text => { const code = document.createElement('code'); code.className = 'formula'; code.textContent = text; list.append(code); });
+        section.append(list);
+        root.append(section);
+      }
+
+      function addRelations(root, title, ids) {
+        const section = detailSection(title);
+        const list = document.createElement('div');
+        list.className = 'relation-list';
+        ids.filter(id => allById.has(id)).forEach(id => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'relation-button';
+          button.textContent = id;
+          button.addEventListener('click', () => {
+            const target = allById.get(id);
+            if (typeById.get(id) === 'raw') rawFilter.value = id;
+            if (typeById.get(id) === 'problem') rawFilter.value = target.raw_seed_id;
+            statusFilter.value = 'all';
+            searchInput.value = '';
+            selectedId = id;
+            render();
+          });
+          list.append(button);
+        });
+        section.append(list);
+        root.append(section);
+      }
+
+      function detailSection(title) {
+        const section = document.createElement('section');
+        section.className = 'detail-section';
+        const heading = document.createElement('h3');
+        heading.textContent = title;
+        section.append(heading);
+        return section;
+      }
+
+      function distribute(items, start, end, height) {
+        if (!items.length) return [];
+        if (items.length === 1) return [[items[0], Math.max(start, (graphHeight - height) / 2)]];
+        const usable = Math.max(0, end - start - height);
+        return items.map((item, index) => [item, start + usable * index / (items.length - 1)]);
+      }
+
+      function stack(items, start, height, gap) {
+        return items.map((item, index) => [item, start + index * gap]);
+      }
+
+      function setZoom(value) {
+        zoom = Math.max(.45, Math.min(1.5, Math.round(value * 10) / 10));
+        updateSvgSize();
+      }
+
+      function fitWidth() {
+        const available = Math.max(300, viewport.clientWidth - 22);
+        setZoom(Math.min(1, available / graphWidth));
+      }
+
+      function updateSvgSize() {
+        svg.style.width = `${graphWidth * zoom}px`;
+        svg.style.height = `${graphHeight * zoom}px`;
+        zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+      }
+
+      function statusClassFor(status) {
+        if (status === 'paper_resolved') return 'resolved';
+        if (status === 'mechanism_supported_extension') return 'extension';
+        return 'mixed';
+      }
+
+      function statusLabel(status) {
+        if (status === 'paper_resolved') return 'Paper resolved';
+        if (status === 'mechanism_supported_extension') return 'Mechanism-supported extension';
+        return 'Resolved core + open extension';
+      }
+
+      function normalize(value) { return String(value || '').normalize('NFKC').toLocaleLowerCase(); }
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+      }
+      function svgElement(name, attributes = {}) {
+        const element = document.createElementNS(NS, name);
+        Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+        return element;
+      }
+
+      render();
+      requestAnimationFrame(fitWidth);
+    })();
+  </script>
+</body>
+</html>

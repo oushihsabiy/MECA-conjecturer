@@ -1,0 +1,76 @@
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ─── Tooling caches ───────────────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ─── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+.vscode/
+.idea/
+
+# ─── Secrets and local config ─────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+end_to_end/config/config.json
+
+# ─── Codex CLI runtime state ──────────────────────────────────────────────────
+.codex-home/
+
+# ─── Pipeline outputs (all modules) ───────────────────────────────────────────
+# src/<module>/output/
+src/*/output/
+# src/<module>/work/ (standalone eval scratch)
+src/*/work/
+# end_to_end orchestrator output
+end_to_end/output/
+# handoff version output
+handoff_version/
+# generated conjecture and external prover output
+Final_conjecture/
+QED_output/
+# ReaScholar scheduler output
+reascholar_optimization_50/runs/*
+!reascholar_optimization_50/runs/.gitkeep
+# local contract-repair attempts and persisted runtime receipts
+.tmp_*.json
+token_usage.json
+token_usage.jsonl
+checkpoint_snapshot.json
+checkpoint_commit.json
+
+# ─── Logs and notebooks ───────────────────────────────────────────────────────
+*.log
+*.ipynb_checkpoints/
+
+# ─── Source data (large, not versioned here) ──────────────────────────────────
+source/
+!source/
+source/*
+!source/benchmark_packs/
+source/benchmark_packs/*
+!source/benchmark_packs/016_chung_medium/
+source/benchmark_packs/016_chung_medium/*
+!source/benchmark_packs/016_chung_medium/research_graph_v2/
+!source/benchmark_packs/016_chung_medium/research_graph_v2/**
+source/benchmark_packs/016_chung_medium/research_graph_v2/**/__pycache__/
+source/benchmark_packs/016_chung_medium/research_graph_v2/**/*.py[cod]
+!source/papers_for_test/
+source/papers_for_test/*
+!source/papers_for_test/Generalized_Version_of_Chungs_Lemma.pdf

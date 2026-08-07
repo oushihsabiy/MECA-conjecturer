@@ -1,0 +1,106 @@
+{
+  "provider": "codex_cli",
+  "api_key": "",
+  "base_url": "",
+  "model": "gpt-5.5",
+  "temperature": 0.7,
+  "max_tokens": 4096,
+  "retry": {
+    "max_retries": 6,
+    "timeout_seconds": 120.0,
+    "backoff_base_seconds": 2.0,
+    "backoff_max_seconds": 60.0,
+    "jitter": true
+  },
+  "codex": {
+    "enabled": true,
+    "cli_path": "codex",
+    "model": "gpt-5.5",
+    "reasoning_effort": "xhigh",
+    "base_url": "",
+    "api_key": "",
+    "provider_name": "conjecturer-relay",
+    "wire_api": "responses",
+    "requires_openai_auth": false,
+    "bypass_sandbox": false,
+    "isolate_working_dir": true,
+    "ephemeral": true,
+    "skip_git_repo_check": true,
+    "inline_codex_remit": false,
+    "timeout_seconds": 3600,
+    "profiles": {
+      "strong_xhigh": {
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "xhigh"
+      },
+      "strong_high": {
+        "model": "gpt-5.6-sol",
+        "reasoning_effort": "high"
+      },
+      "contract_xhigh": {
+        "model": "gpt-5.5",
+        "reasoning_effort": "xhigh"
+      },
+      "format_high": {
+        "model": "gpt-5.5",
+        "reasoning_effort": "high"
+      }
+    },
+    "role_profiles": {
+      "raw_seed_generate": "strong_high",
+      "raw_seed_distill": "strong_high",
+      "seed_portfolio_plan": "strong_high",
+      "raw_seed_replacement": "strong_high",
+      "raw_seed_repair": "strong_high",
+      "critic_raw_math": "strong_xhigh",
+      "critic_raw_research": "strong_xhigh",
+      "critic_raw_seed": "strong_xhigh",
+      "critic_triage": "strong_xhigh",
+      "critic_deep_attack": "strong_xhigh",
+      "critic_repair_contract_check": "strong_xhigh",
+      "target_capability_plan": "strong_high",
+      "target_capability_repair": "strong_high",
+      "frontier_architect": "strong_xhigh",
+      "mechanism_frontier_explorer": "strong_xhigh",
+      "joint_mechanism_coverage_judge": "strong_xhigh",
+      "sop_portfolio_coverage": "strong_high",
+      "paper_level_compose": "strong_high",
+      "paper_level_challenger": "strong_xhigh",
+      "final_challenger": "strong_xhigh",
+      "portfolio_semantic_dedup": "strong_high",
+      "seed_continuation_critic": "strong_high",
+      "mechanism_primary_generate": "strong_xhigh",
+      "mechanism_support_generate": "strong_xhigh",
+      "mechanism_repair": "strong_high",
+      "critic_mechanism": "strong_xhigh",
+      "coverage_plan": "strong_xhigh",
+      "coverage_repair": "strong_xhigh",
+      "critic_target_capability": "strong_xhigh",
+      "critic_frontier_item": "strong_xhigh",
+      "critic_coverage": "strong_xhigh",
+      "critic_semi_open": "strong_xhigh",
+      "coverage_architect": "strong_xhigh",
+      "semi_open_compose": "contract_xhigh",
+      "semi_open_repair": "contract_xhigh",
+      "problem_statement_normalizer": "contract_xhigh",
+      "final_handoff": "contract_xhigh",
+      "prover_probe_blind": "strong_xhigh",
+      "prover_probe_refute": "strong_xhigh",
+      "prover_probe_assisted": "strong_xhigh",
+      "final_handoff_fidelity": "contract_xhigh",
+      "format_repair": "format_high",
+      "critic_frontier_result": "strong_xhigh"
+    },
+    "literature_policy_output_validation": {
+      "enabled": false
+    },
+    "literature_policy_validator": {
+      "enabled": false,
+      "search": false,
+      "reasoning_effort": "high",
+      "timeout_seconds": 120,
+      "max_retries": 1,
+      "fail_closed": false
+    }
+  }
+}

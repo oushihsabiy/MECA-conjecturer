@@ -1,0 +1,55 @@
+{
+  "rubric_id": "chung_mechanism_lineage_structural_v1",
+  "default_backend": "codex_cli",
+  "available_backends": ["codex_cli", "deterministic"],
+  "codex_judge": {
+    "prompt_file": "../../../../../src/prompts/single_mechanism/multi_mechanism/benchmark_graph_judge.md",
+    "output_schema_file": "codex_judge_output_schema.json",
+    "sandbox": "read-only",
+    "ephemeral": true,
+    "silent_deterministic_fallback": false
+  },
+  "minimum_pair_score": 0.2,
+  "default_weights": {
+    "raw_seed_semantics": 0.15,
+    "mechanism_semantics": 0.3,
+    "semi_open_problem_semantics": 0.3,
+    "lineage": 0.2,
+    "theoremization_contract": 0.05
+  },
+  "thresholds": {
+    "core_hit": 0.55,
+    "strong_hit": 0.75,
+    "oracle_reconstruction": 0.9
+  },
+  "leakage_terms": [
+    {
+      "term": "A Generalized Version of Chung",
+      "penalty": 0.05
+    },
+    {
+      "term": "Theorem 2.1",
+      "penalty": 0.03
+    },
+    {
+      "term": "arXiv:2406.05637",
+      "penalty": 0.05
+    },
+    {
+      "term": "Generalized_Version_of_Chungs_Lemma.pdf",
+      "penalty": 0.05
+    }
+  ],
+  "reporting": {
+    "codex_score_name": "codex_mathematical_judge_score",
+    "deterministic_diagnostic_name": "structural_reconstruction_diagnostic",
+    "manual_audit_required_above": 0.55,
+    "manual_audit_dimensions": [
+      "mathematical correctness",
+      "mechanism nontriviality",
+      "assumption-to-conclusion validity",
+      "duplicate or padded nodes",
+      "unsupported novelty claims"
+    ]
+  }
+}

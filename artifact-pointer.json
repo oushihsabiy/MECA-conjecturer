@@ -1,0 +1,11 @@
+{
+  "schema_version": "conjecturer_artifact_pointer/v1",
+  "status": "pending_publication",
+  "data_repository": "https://github.com/oushihsabiy/conjecturer-explorer-refutation-data",
+  "license": "CC-BY-4.0",
+  "release_tag": null,
+  "manifest_url": null,
+  "archive_url": null,
+  "archive_bytes": null,
+  "archive_sha256": null
+}

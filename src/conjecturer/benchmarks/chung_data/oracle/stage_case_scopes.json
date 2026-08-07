@@ -1,0 +1,475 @@
+{
+  "discover_raw_seeds_from_source_card": {
+    "track": "raw_seed_discovery",
+    "raw_seed_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "mechanism_ids": [],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 1.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.0,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_schedule_robust_finite_time_recursion_comparison": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R1"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_endpoint_decaying_non_polynomial_schedules": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R2"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_nonlinear_pl_recursion_reduction": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R3"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M5"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_polynomial_schedule_phase_transitions": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R4"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M5",
+      "M6"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_sgd_and_random_reshuffling_recursion_interface": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R5"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M3",
+      "M5",
+      "M7"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "discover_mechanisms_landscape_and_noise_adaptivity_of_step_schedules": {
+    "track": "mechanism_discovery",
+    "raw_seed_ids": [
+      "R6"
+    ],
+    "mechanism_ids": [
+      "M8",
+      "M9"
+    ],
+    "problem_ids": [],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.85,
+      "semi_open_problem_semantics": 0.0,
+      "lineage": 0.15,
+      "theoremization_contract": 0.0
+    }
+  },
+  "theoremize_schedule_robust_finite_time_recursion_comparison_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R1"
+    ],
+    "mechanism_ids": [
+      "M1"
+    ],
+    "problem_ids": [
+      "P1.1",
+      "P1.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_schedule_robust_finite_time_recursion_comparison_m3_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R1"
+    ],
+    "mechanism_ids": [
+      "M3",
+      "M1"
+    ],
+    "problem_ids": [
+      "P1.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_schedule_robust_finite_time_recursion_comparison_m4_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R1"
+    ],
+    "mechanism_ids": [
+      "M4",
+      "M1"
+    ],
+    "problem_ids": [
+      "P1.4"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_endpoint_decaying_non_polynomial_schedules_m2_m1_m3": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R2"
+    ],
+    "mechanism_ids": [
+      "M2",
+      "M1",
+      "M3"
+    ],
+    "problem_ids": [
+      "P2.1"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_endpoint_decaying_non_polynomial_schedules_m3_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R2"
+    ],
+    "mechanism_ids": [
+      "M3",
+      "M1"
+    ],
+    "problem_ids": [
+      "P2.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_endpoint_decaying_non_polynomial_schedules_m2_m3": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R2"
+    ],
+    "mechanism_ids": [
+      "M2",
+      "M3"
+    ],
+    "problem_ids": [
+      "P2.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_nonlinear_pl_recursion_reduction_m5": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R3"
+    ],
+    "mechanism_ids": [
+      "M5"
+    ],
+    "problem_ids": [
+      "P3.1",
+      "P3.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_nonlinear_pl_recursion_reduction_m5_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R3"
+    ],
+    "mechanism_ids": [
+      "M5",
+      "M1"
+    ],
+    "problem_ids": [
+      "P3.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_polynomial_schedule_phase_transitions_m1_m5": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R4"
+    ],
+    "mechanism_ids": [
+      "M1",
+      "M5"
+    ],
+    "problem_ids": [
+      "P4.1"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_polynomial_schedule_phase_transitions_m6_m5": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R4"
+    ],
+    "mechanism_ids": [
+      "M6",
+      "M5"
+    ],
+    "problem_ids": [
+      "P4.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_polynomial_schedule_phase_transitions_m6_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R4"
+    ],
+    "mechanism_ids": [
+      "M6",
+      "M1"
+    ],
+    "problem_ids": [
+      "P4.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_sgd_and_random_reshuffling_recursion_interface_m7": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R5"
+    ],
+    "mechanism_ids": [
+      "M7"
+    ],
+    "problem_ids": [
+      "P5.1"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_sgd_and_random_reshuffling_recursion_interface_m7_m5_m1": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R5"
+    ],
+    "mechanism_ids": [
+      "M7",
+      "M5",
+      "M1"
+    ],
+    "problem_ids": [
+      "P5.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_sgd_and_random_reshuffling_recursion_interface_m7_m3": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R5"
+    ],
+    "mechanism_ids": [
+      "M7",
+      "M3"
+    ],
+    "problem_ids": [
+      "P5.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_landscape_and_noise_adaptivity_of_step_schedules_m9": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R6"
+    ],
+    "mechanism_ids": [
+      "M9"
+    ],
+    "problem_ids": [
+      "P6.1"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_landscape_and_noise_adaptivity_of_step_schedules_m8": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R6"
+    ],
+    "mechanism_ids": [
+      "M8"
+    ],
+    "problem_ids": [
+      "P6.2"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  },
+  "theoremize_landscape_and_noise_adaptivity_of_step_schedules_m8_m9": {
+    "track": "semi_open_problem_generation",
+    "raw_seed_ids": [
+      "R6"
+    ],
+    "mechanism_ids": [
+      "M8",
+      "M9"
+    ],
+    "problem_ids": [
+      "P6.3"
+    ],
+    "weights": {
+      "raw_seed_semantics": 0.0,
+      "mechanism_semantics": 0.0,
+      "semi_open_problem_semantics": 0.65,
+      "lineage": 0.15,
+      "theoremization_contract": 0.2
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "benchmark_id": "chung_mechanism_lineage_v2",
+  "protocol_id": "conditioned_three_track_v1",
+  "article_id": "016_chung_medium",
+  "cases": "public/stage_cases.jsonl",
+  "source_files": [
+    "public/source_card.md"
+  ],
+  "submission_schema": "public/submission_schema.json",
+  "evaluator": "evaluation/evaluate_stage_submission.py",
+  "tracks": [
+    "raw_seed_discovery",
+    "mechanism_discovery",
+    "semi_open_problem_generation"
+  ]
+}

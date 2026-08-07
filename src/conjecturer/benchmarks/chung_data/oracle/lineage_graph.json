@@ -1,0 +1,793 @@
+{
+  "benchmark_id": "chung_mechanism_lineage_v2",
+  "version": "1.0.0",
+  "source_oracle": {
+    "pdf": "../../../papers_for_test/Generalized_Version_of_Chungs_Lemma.pdf",
+    "visibility": "hidden_from_evaluated_agent",
+    "purpose": "retrospective mechanism-discovery oracle"
+  },
+  "counts": {
+    "raw_seeds": 6,
+    "mechanisms": 9,
+    "semi_open_problems": 19
+  },
+  "raw_seeds": [
+    {
+      "id": "R1",
+      "title": "Schedule-Robust Finite-Time Recursion Comparison",
+      "display_title_zh": "任意步长的有限时间递推比较",
+      "summary": "Develop a schedule-independent comparison framework for contraction-error recursions that separates the forcing scale from the initial-condition transient.",
+      "mechanism_ids": ["M1", "M2", "M3", "M4"],
+      "problem_ids": ["P1.1", "P1.2", "P1.3", "P1.4"],
+      "concept_groups": [
+        ["schedule-robust", "schedule independent", "任意步长", "统一步长"],
+        ["finite-time", "non-asymptotic", "有限时间", "非渐近"],
+        ["contraction-error recursion", "contraction plus error", "收缩误差递推"],
+        ["forcing scale", "error scale", "误差尺度"],
+        ["initial-condition transient", "initial condition", "初值瞬态"]
+      ]
+    },
+    {
+      "id": "R2",
+      "title": "Endpoint-Decaying Non-Polynomial Schedules",
+      "display_title_zh": "端点退化的非多项式步长",
+      "summary": "Analyze exponential, cosine, and related schedules when a useful local comparison condition fails near the terminal iterations.",
+      "mechanism_ids": ["M1", "M2", "M3"],
+      "problem_ids": ["P2.1", "P2.2", "P2.3"],
+      "concept_groups": [
+        ["exponential schedule", "exponential step", "指数步长"],
+        ["cosine schedule", "cosine step", "余弦步长"],
+        ["endpoint", "terminal iterations", "端点", "尾部"],
+        ["non-polynomial", "非多项式"],
+        ["comparison condition fails", "compatibility fails", "条件失效"]
+      ]
+    },
+    {
+      "id": "R3",
+      "title": "Nonlinear PL Recursion Reduction",
+      "display_title_zh": "非线性 PL 递推归约",
+      "summary": "Reduce nonlinear PL descent recursions to comparison-compatible contraction-error recursions while preserving landscape and noise exponents.",
+      "mechanism_ids": ["M1", "M5"],
+      "problem_ids": ["P3.1", "P3.2", "P3.3"],
+      "concept_groups": [
+        ["nonlinear PL", "PL recursion", "非线性 PL"],
+        ["y_k^(2 theta)", "y^(2 theta)", "2 theta"],
+        ["linear reduction", "linearization", "线性化", "归约"],
+        ["contraction-error", "comparison-compatible", "比较递推"],
+        ["landscape exponent", "theta", "景观指数"]
+      ]
+    },
+    {
+      "id": "R4",
+      "title": "Polynomial Schedule Phase Transitions",
+      "display_title_zh": "多项式步长的机制相变",
+      "summary": "Determine how the correct proof object and rate change when the polynomial exponent crosses the effective contraction threshold.",
+      "mechanism_ids": ["M1", "M5", "M6"],
+      "problem_ids": ["P4.1", "P4.2", "P4.3"],
+      "concept_groups": [
+        ["polynomial schedule", "polynomial step", "多项式步长"],
+        ["phase transition", "regime", "相变", "分区"],
+        ["p/rho", "p versus rho", "p and rho"],
+        ["effective contraction", "contraction threshold", "收缩阈值"],
+        ["logarithmic rate", "log rate", "对数速率"]
+      ]
+    },
+    {
+      "id": "R5",
+      "title": "SGD and Random-Reshuffling Recursion Interface",
+      "display_title_zh": "SGD 与随机重排的统一接口",
+      "summary": "Separate method-specific stochastic-error scaling from a reusable recursion analysis shared by SGD and random reshuffling.",
+      "mechanism_ids": ["M1", "M3", "M5", "M7"],
+      "problem_ids": ["P5.1", "P5.2", "P5.3"],
+      "concept_groups": [
+        ["SGD", "stochastic gradient descent", "随机梯度"],
+        ["random reshuffling", "RR", "随机重排"],
+        ["common recursion", "master recursion", "统一递推"],
+        ["stochastic-error scaling", "noise order", "噪声阶数"],
+        ["sample-size dependence", "N dependence", "样本规模"]
+      ]
+    },
+    {
+      "id": "R6",
+      "title": "Landscape and Noise Adaptivity of Step Schedules",
+      "display_title_zh": "步长的景观与噪声适应性",
+      "summary": "Identify schedules that attain near-optimal noisy and noiseless rates without knowing the PL exponent or noise level.",
+      "mechanism_ids": ["M8", "M9"],
+      "problem_ids": ["P6.1", "P6.2", "P6.3"],
+      "concept_groups": [
+        ["landscape adaptivity", "landscape-adaptive", "景观适应性"],
+        ["noise adaptivity", "noise-adaptive", "噪声适应性"],
+        ["without knowing theta", "unknown PL exponent", "未知 theta"],
+        ["noisy and noiseless", "noise-free", "有噪无噪"],
+        ["step schedule", "step-size", "步长策略"]
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "M1",
+      "title": "Ratio-Envelope One-Step Supersolution",
+      "display_title_zh": "比率包络的一步上解",
+      "raw_seed_ids": ["R1", "R2", "R3", "R4", "R5"],
+      "statement": "Encode contraction and forcing by s(b_k) and t(b_k), set r=s/t, and construct E_k=lambda_k r(b_k) as a one-step supersolution.",
+      "proof_object": "The rate-ratio envelope E_k=lambda_k r(b_k).",
+      "key_move": "Use convexity and a discrete subgradient compatibility inequality to prove E_(k+1) >= (1-1/s(b_k)) E_k + 1/t(b_k), then subtract this inequality from the original recursion.",
+      "equations": [
+        "r(x)=s(x)/t(x)",
+        "E_k=lambda_k r(b_k)",
+        "(b_(k+1)-b_k) g_k t(b_k) >= -1 + 1/lambda_(k+1)",
+        "a_(k+1) <= E_(k+1) + (a_0-E_0) product_(i=0)^k (1-1/s(b_i))"
+      ],
+      "concept_groups": [
+        ["ratio envelope", "rate-ratio envelope", "比率包络"],
+        ["r=s/t", "r(x)=s(x)/t(x)", "s/t"],
+        ["lambda_k r(b_k)", "lambda r", "λ_k r(b_k)"],
+        ["one-step supersolution", "one step upper solution", "一步上解"],
+        ["convexity", "convex", "凸性"],
+        ["subgradient compatibility", "discrete compatibility", "次梯度条件"],
+        ["subtract", "comparison induction", "相减"]
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Rate-Coordinate Convexification",
+      "display_title_zh": "速率坐标凸化",
+      "raw_seed_ids": ["R1", "R2"],
+      "statement": "Replace the iteration index by a schedule-derived coordinate b_k so that the sampled rate ratio is represented by a convex or linear function r.",
+      "proof_object": "A coordinate sequence b_k and convex interpolating rate function r with r(b_k) equal to the desired rate profile.",
+      "key_move": "For a nonconvex profile such as cosine decay, encode a power of the profile as b_k and take r to be linear instead of forcing convexity in k.",
+      "equations": [
+        "b_k=[(1+cos(k pi/K))/2]^(p q)",
+        "r(x)=(d alpha^q/c) x"
+      ],
+      "concept_groups": [
+        ["reparameterization", "new coordinate", "重新参数化", "坐标变换"],
+        ["b_k", "schedule-derived coordinate", "步长坐标"],
+        ["convexification", "make r convex", "凸化"],
+        ["linear r", "r is linear", "线性 r"],
+        ["cosine", "余弦"]
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Maximal-Prefix Comparison with Tail Extension",
+      "display_title_zh": "最大前缀比较与尾部延拓",
+      "raw_seed_ids": ["R1", "R2", "R5"],
+      "statement": "Apply the comparison certificate through the maximal prefix where compatibility holds, then propagate a uniform barrier through the remaining tail.",
+      "proof_object": "A split index m, a certified prefix bound, and a tail barrier B satisfying r(b_k)<=B after m.",
+      "key_move": "Stop the delicate comparison before endpoint degeneration and use direct induction on the original recursion to carry B plus the homogeneous transient to the terminal iterate.",
+      "equations": [
+        "m=max{k: discrete compatibility holds}",
+        "a_(m+1) <= B + C product_(i=k0)^m (1-1/s(b_i))",
+        "r(b_k)<=B for k>=m+1"
+      ],
+      "concept_groups": [
+        ["maximal prefix", "valid prefix", "最大前缀"],
+        ["prefix-tail", "split index", "前缀尾部", "切分点"],
+        ["extension lemma", "tail extension", "延拓"],
+        ["barrier B", "uniform barrier", "统一屏障"],
+        ["endpoint degeneration", "condition fails near endpoint", "端点失效"]
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Initial-Condition Forgetting Certificate",
+      "display_title_zh": "初值遗忘证书",
+      "raw_seed_ids": ["R1"],
+      "statement": "Normalize the homogeneous contraction product by the local rate ratio and dominate it by an explicit faster product factor.",
+      "proof_object": "The normalized transient product product_i[(1-1/s(b_i)) r(b_i)/r(b_(i+1))].",
+      "key_move": "Reuse the envelope compatibility inequality to bound every normalized factor by 1-(1/lambda)/(s(b_i)-1+1/lambda).",
+      "equations": [
+        "transient/r(b_(k+1)) = product_i (1-1/s(b_i)) r(b_i)/r(b_(i+1))",
+        "factor <= 1-(1/lambda)/(s(b_i)-1+1/lambda)"
+      ],
+      "concept_groups": [
+        ["forgetting initial conditions", "initial-condition forgetting", "遗忘初值"],
+        ["normalized transient", "homogeneous product", "归一化瞬态"],
+        ["faster than the forcing rate", "outpaces", "快于误差项"],
+        ["product factor", "multiplicative factor", "乘积因子"]
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Tangent-Balanced Auxiliary Linearization",
+      "display_title_zh": "切线平衡辅助线性化",
+      "raw_seed_ids": ["R3", "R4", "R5"],
+      "statement": "Linearize y^(2 theta) at a free auxiliary value and balance the resulting contraction, positive drift, and noise terms by the choice of that auxiliary sequence.",
+      "proof_object": "The tangent point u_k=zeta alpha_k^((tau-1)/(2 theta)) and the reduced linear recursion.",
+      "key_move": "Apply the convex tangent lower bound for y^(2 theta), choose u_k at the noise-contraction balance, and absorb the positive ell_1 alpha_k^tau drift into half of the induced contraction.",
+      "equations": [
+        "y^(2 theta) >= u^(2 theta)+2 theta u^(2 theta-1)(y-u)",
+        "u_k=zeta alpha_k^((tau-1)/(2 theta))",
+        "rho=2 theta/((2 theta-1) tau+1)",
+        "y_(k+1) <= (1-xi alpha_k^(1/rho)) y_k + 2 zeta xi alpha_k^tau"
+      ],
+      "concept_groups": [
+        ["tangent lower bound", "convex tangent", "切线下界"],
+        ["auxiliary sequence", "u_k", "辅助序列"],
+        ["alpha_k^((tau-1)/(2 theta))", "(tau-1)/(2 theta)"],
+        ["balance contraction and noise", "noise-contraction balance", "平衡收缩与噪声"],
+        ["rho=2 theta/((2 theta-1) tau+1)", "effective rho"],
+        ["reduced linear recursion", "linear contraction-error", "线性递推"]
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "Regime-Adaptive Auxiliary Sequence",
+      "display_title_zh": "分区自适应辅助序列",
+      "raw_seed_ids": ["R4"],
+      "statement": "When the balanced auxiliary yields a summable contraction, redesign it to force an inverse-linear contraction, with a logarithmic correction at p=1.",
+      "proof_object": "An algebraic auxiliary for rho<p<1 and a logarithmic auxiliary for p=1.",
+      "key_move": "Choose u_k=(k+gamma)^(-(1-p)/(2 theta-1)) for rho<p<1 and u_k=log(k+gamma)^(-1/(2 theta-1)) at p=1 so that alpha_k u_k^(2 theta-1) has the critical nonsummable scale.",
+      "equations": [
+        "u_k=(k+gamma)^(-(1-p)/(2 theta-1))",
+        "alpha_k u_k^(2 theta-1) proportional to 1/(k+gamma)",
+        "u_k=log(k+gamma)^(-1/(2 theta-1)) when p=1"
+      ],
+      "concept_groups": [
+        ["p>rho", "rho<p", "supercritical polynomial", "超临界"],
+        ["inverse-linear contraction", "1/k contraction", "反线性收缩"],
+        ["(1-p)/(2 theta-1)", "algebraic auxiliary"],
+        ["p=1", "boundary case", "边界情形"],
+        ["logarithmic auxiliary", "log(k+gamma)", "对数辅助"]
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "Stochastic Algorithm to Master-Recursion Adapter",
+      "display_title_zh": "随机算法到主递推的适配器",
+      "raw_seed_ids": ["R5"],
+      "statement": "Use smooth descent, PL geometry, and expectation inequalities to express SGD and random reshuffling through one nonlinear master recursion.",
+      "proof_object": "Method-specific tuples (ell_1,ell_2,ell_3,tau) in a common expected objective-gap recursion.",
+      "key_move": "Combine the descent inequality with the PL lower bound and Jensen or Holder to move the nonlinear objective gap outside expectation, exposing tau=2 for SGD and tau=3 for reshuffling.",
+      "equations": [
+        "y_(k+1) <= (1+ell_1 alpha_k^tau)y_k-ell_2 alpha_k y_k^(2 theta)+ell_3 alpha_k^tau",
+        "SGD: tau=2",
+        "RR: tau=3"
+      ],
+      "concept_groups": [
+        ["master recursion", "common recursion", "主递推", "统一递推"],
+        ["smooth descent", "descent lemma", "光滑下降"],
+        ["PL geometry", "PL inequality", "PL 条件"],
+        ["Jensen", "Holder", "expectation inequality", "期望不等式"],
+        ["tau=2", "SGD noise order"],
+        ["tau=3", "RR noise order"]
+      ]
+    },
+    {
+      "id": "M8",
+      "title": "Cumulative-Step Mass Certificate",
+      "display_title_zh": "累计步长质量证书",
+      "raw_seed_ids": ["R6"],
+      "statement": "Transform the deterministic PL descent recurrence so that its terminal gap is controlled only by the cumulative step mass sum alpha_k.",
+      "proof_object": "The product transform for theta=1/2 and the power transform a_k^(1-2 theta) for theta>1/2.",
+      "key_move": "Telescope the transformed deterministic recurrence, then compare cumulative step mass under parameters selected for the noisy setting.",
+      "equations": [
+        "theta=1/2: a_K <= a_0 exp(-mu sum_k alpha_k)",
+        "theta>1/2: a_K <= [a_0^(1-2 theta)+(2 theta-1)mu sum_k alpha_k]^(-1/(2 theta-1))"
+      ],
+      "concept_groups": [
+        ["cumulative step", "sum alpha_k", "累计步长"],
+        ["noise-free PL", "deterministic PL", "无噪 PL"],
+        ["power transform", "a_k^(1-2 theta)", "幂变换"],
+        ["telescope", "telescoping", "望远镜求和"],
+        ["noisy tuning", "parameters tuned for noise", "有噪参数"]
+      ]
+    },
+    {
+      "id": "M9",
+      "title": "Uniform Parameter-Exponent Comparison",
+      "display_title_zh": "统一参数指数比较",
+      "raw_seed_ids": ["R6"],
+      "statement": "Compare landscape-dependent optimal rate exponents with the admissible fixed parameters of each schedule family.",
+      "proof_object": "The maps rho_s(theta), omega_s(theta), and the schedule-specific parameter-to-rate tables.",
+      "key_move": "Observe that one fixed exponential exponent can satisfy the optimality condition over the full PL range, while polynomial, constant, and cosine tuning depends on theta.",
+      "equations": [
+        "rho_s=2 theta/(4 theta-1)",
+        "omega_s=1/(4 theta-1)",
+        "fixed exponential p=1 satisfies p>=rho_s for theta in [1/2,1]"
+      ],
+      "concept_groups": [
+        ["uniform exponent", "fixed parameter", "统一指数"],
+        ["rho_s=2 theta/(4 theta-1)", "rho_s(theta)"],
+        ["omega_s=1/(4 theta-1)", "omega_s(theta)"],
+        ["fixed exponential p=1", "p=1 works for all theta"],
+        ["landscape-dependent tuning", "depends on theta", "依赖 theta"]
+      ]
+    }
+  ],
+  "semi_open_problems": [
+    {
+      "id": "P1.1",
+      "raw_seed_id": "R1",
+      "primary_mechanism_id": "M1",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "paper_resolved",
+      "title": "Finite-Time Ratio-Envelope Comparison Theorem",
+      "display_title_zh": "比率包络有限时间比较定理",
+      "statement": "Prove or refute the finite-time two-term comparison bound under convex rate ratio and discrete subgradient compatibility.",
+      "assumptions": [
+        "a_(k+1)<=(1-1/s(b_k))a_k+1/t(b_k)",
+        "s>=1, t>0, and r=s/t is convex on an interval containing every b_k",
+        "lambda_k>0 is nondecreasing and a compatible subgradient g_k exists"
+      ],
+      "target_conclusion": [
+        "a_(k+1)<=lambda_(k+1)r(b_(k+1))+(a_0-lambda_0 r(b_0)) product_(i=0)^k(1-1/s(b_i))"
+      ],
+      "allowed_outcomes": ["proof", "counterexample", "minimal missing-assumption report"],
+      "concept_groups": [
+        ["prove or refute", "proof or counterexample", "证明或否定"],
+        ["r=s/t", "rate ratio"],
+        ["convex", "subgradient"],
+        ["lambda", "nondecreasing"],
+        ["two-term bound", "product transient", "finite-time bound"]
+      ]
+    },
+    {
+      "id": "P1.2",
+      "raw_seed_id": "R1",
+      "primary_mechanism_id": "M1",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "mechanism_supported_extension",
+      "title": "Minimal One-Step Envelope Conditions",
+      "display_title_zh": "一步包络的最小条件",
+      "statement": "Characterize whether convexity can be weakened while retaining a verifiable one-step envelope certificate and the same finite-time conclusion.",
+      "assumptions": [
+        "the contraction-error recursion is well-defined and contractive",
+        "a candidate positive envelope E_k is constructed from local contraction and forcing scales"
+      ],
+      "target_conclusion": [
+        "necessary or weaker sufficient conditions for E_(k+1)>=(1-1/s_k)E_k+1/t_k",
+        "a proof of the comparison bound or a counterexample to the proposed weakening"
+      ],
+      "allowed_outcomes": ["weaker theorem", "counterexample", "sharpness obstruction"],
+      "concept_groups": [
+        ["minimal condition", "weaken convexity", "最小条件"],
+        ["one-step envelope", "supersolution"],
+        ["necessary", "sufficient"],
+        ["counterexample", "obstruction"]
+      ]
+    },
+    {
+      "id": "P1.3",
+      "raw_seed_id": "R1",
+      "primary_mechanism_id": "M3",
+      "supporting_mechanism_ids": ["M1"],
+      "oracle_status": "paper_resolved",
+      "title": "Local-to-Global Tail Extension",
+      "display_title_zh": "从局部比较到全局尾部延拓",
+      "statement": "Prove or refute that a certified prefix comparison propagates to the final iterate when the tail rate ratio is uniformly bounded.",
+      "assumptions": [
+        "the original contraction-error recursion holds on the full horizon",
+        "a prefix endpoint satisfies a B plus homogeneous-product bound",
+        "r(b_k)<=B after the prefix"
+      ],
+      "target_conclusion": [
+        "the same B plus propagated homogeneous-product bound holds at the terminal iterate"
+      ],
+      "allowed_outcomes": ["inductive proof", "counterexample", "missing tail-barrier condition"],
+      "concept_groups": [
+        ["prefix", "local comparison"],
+        ["tail extension", "propagate", "尾部延拓"],
+        ["r(b_k)<=B", "barrier B"],
+        ["terminal iterate", "final iterate"]
+      ]
+    },
+    {
+      "id": "P1.4",
+      "raw_seed_id": "R1",
+      "primary_mechanism_id": "M4",
+      "supporting_mechanism_ids": ["M1"],
+      "oracle_status": "mixed",
+      "title": "Forgetting Initial Conditions and Sharpness",
+      "display_title_zh": "初值遗忘及其锐性",
+      "statement": "Establish an explicit factor by which the initial-condition transient decays faster than the forcing-induced rate and determine when that factor is sharp.",
+      "assumptions": [
+        "the ratio-envelope theorem holds with constant lambda>0",
+        "the normalized rate ratio is positive"
+      ],
+      "target_conclusion": [
+        "an explicit product upper bound for the transient divided by r(b_(k+1))",
+        "a sharpness example or a strictly stronger bound under added regularity"
+      ],
+      "allowed_outcomes": ["proof with sharp example", "improved theorem", "counterexample to sharpness"],
+      "concept_groups": [
+        ["forgetting initial conditions", "初值遗忘"],
+        ["transient", "initial term"],
+        ["faster than r", "forcing-induced rate"],
+        ["product factor", "sharpness"]
+      ]
+    },
+    {
+      "id": "P2.1",
+      "raw_seed_id": "R2",
+      "primary_mechanism_id": "M2",
+      "supporting_mechanism_ids": ["M1", "M3"],
+      "oracle_status": "paper_resolved",
+      "title": "Cosine Coordinate and Terminal Rate Bound",
+      "display_title_zh": "余弦坐标与终点速率界",
+      "statement": "Construct a convexifying coordinate for a cosine schedule and prove the resulting finite-time scalar recursion bound despite endpoint degeneration.",
+      "assumptions": [
+        "y_(k+1)<=(1-c alpha_k^nu)y_k+d alpha_k^(nu+q)",
+        "alpha_k=alpha[(1+cos(k pi/K))/2]^p",
+        "the initial step is small enough for contraction"
+      ],
+      "target_conclusion": [
+        "a coordinate b_k for which r is linear or convex",
+        "a terminal main rate of order K^(-2 p q/(2 p nu+1)) plus an exponentially small transient"
+      ],
+      "allowed_outcomes": ["proof", "counterexample to the stated exponent", "corrected endpoint assumptions"],
+      "concept_groups": [
+        ["cosine", "cos(k pi/K)"],
+        ["coordinate", "reparameterization"],
+        ["linear r", "convex r"],
+        ["endpoint", "prefix-tail"],
+        ["2 p q/(2 p nu+1)", "terminal rate"]
+      ]
+    },
+    {
+      "id": "P2.2",
+      "raw_seed_id": "R2",
+      "primary_mechanism_id": "M3",
+      "supporting_mechanism_ids": ["M1"],
+      "oracle_status": "paper_resolved",
+      "title": "Exponential-Schedule Maximal-Prefix Bound",
+      "display_title_zh": "指数步长的最大前缀界",
+      "statement": "Locate the maximal comparison-valid prefix for an exponentially decaying finite-horizon schedule and derive its terminal rate and transient.",
+      "assumptions": [
+        "y_(k+1)<=(1-c alpha_k^nu)y_k+d alpha_k^(nu+q)",
+        "alpha_k=alpha gamma^k and gamma=(beta/K)^(p/K)",
+        "K>beta>0 and the initial step is contractive"
+      ],
+      "target_conclusion": [
+        "an explicit split index from the discrete log-slope condition",
+        "a finite-time bound governed by [log(K/beta)/K]^(q/nu) and a cumulative-contraction transient"
+      ],
+      "allowed_outcomes": ["proof", "counterexample", "corrected parameter regime"],
+      "concept_groups": [
+        ["exponential schedule", "gamma^k"],
+        ["maximal prefix", "split index"],
+        ["log(K/beta)/K", "logarithmic factor"],
+        ["q/nu", "finite-time rate"],
+        ["transient", "cumulative contraction"]
+      ]
+    },
+    {
+      "id": "P2.3",
+      "raw_seed_id": "R2",
+      "primary_mechanism_id": "M2",
+      "supporting_mechanism_ids": ["M3"],
+      "oracle_status": "mechanism_supported_extension",
+      "title": "General Endpoint-Decay Classification",
+      "display_title_zh": "一般端点退化步长的分类",
+      "statement": "Classify endpoint-decaying schedules by coordinate convexifiability and discrete log-slope growth, predicting whether global comparison or prefix-tail splitting is required.",
+      "assumptions": [
+        "a monotone finite-horizon schedule profile is positive before its endpoint",
+        "its local contraction and forcing powers are known"
+      ],
+      "target_conclusion": [
+        "a checkable schedule condition selecting global comparison versus splitting",
+        "a rate formula in terms of endpoint order and cumulative contraction, or an obstruction"
+      ],
+      "allowed_outcomes": ["classification theorem", "counterexample family", "partial schedule taxonomy"],
+      "concept_groups": [
+        ["endpoint-decaying", "endpoint order"],
+        ["coordinate convexifiability", "reparameterization"],
+        ["discrete log-slope", "log derivative"],
+        ["global comparison", "prefix-tail"],
+        ["classification", "taxonomy"]
+      ]
+    },
+    {
+      "id": "P3.1",
+      "raw_seed_id": "R3",
+      "primary_mechanism_id": "M5",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "paper_resolved",
+      "title": "Nonlinear PL-to-Linear Recursion Reduction",
+      "display_title_zh": "非线性 PL 到线性递推的归约",
+      "statement": "Prove the tangent-balanced reduction from the nonlinear PL recursion to a linear contraction-error recursion under an explicit maximum-step condition.",
+      "assumptions": [
+        "theta is in [1/2,1] and tau>1",
+        "y_(k+1)<=(1+ell_1 alpha_k^tau)y_k-ell_2 alpha_k y_k^(2 theta)+ell_3 alpha_k^tau",
+        "max alpha_k is small enough to absorb positive drift and preserve contraction"
+      ],
+      "target_conclusion": [
+        "with u_k=zeta alpha_k^((tau-1)/(2 theta)), obtain y_(k+1)<=(1-xi alpha_k^(1/rho))y_k+2 zeta xi alpha_k^tau",
+        "rho=2 theta/((2 theta-1)tau+1)"
+      ],
+      "allowed_outcomes": ["proof", "counterexample at the step-size boundary", "minimal corrected ceiling"],
+      "concept_groups": [
+        ["nonlinear PL", "y_k^(2 theta)"],
+        ["tangent", "linearization"],
+        ["u_k=zeta", "(tau-1)/(2 theta)"],
+        ["rho=2 theta/((2 theta-1)tau+1)", "effective rho"],
+        ["maximum step", "absorb positive drift"]
+      ]
+    },
+    {
+      "id": "P3.2",
+      "raw_seed_id": "R3",
+      "primary_mechanism_id": "M5",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "mechanism_supported_extension",
+      "title": "Optimality of the Auxiliary Balance Exponent",
+      "display_title_zh": "辅助平衡指数的最优性",
+      "statement": "Determine whether the exponent (tau-1)/(2 theta) is worst-case optimal among power-law auxiliary tangent points.",
+      "assumptions": [
+        "the nonlinear master recursion holds over arbitrary decreasing schedules",
+        "the auxiliary is restricted first to u_k proportional to alpha_k^v"
+      ],
+      "target_conclusion": [
+        "a minimax or Pareto optimality result for v=(tau-1)/(2 theta)",
+        "or a counterexample showing a better exponent or weaker step ceiling"
+      ],
+      "allowed_outcomes": ["optimality proof", "improved auxiliary", "counterexample"],
+      "concept_groups": [
+        ["optimality", "worst-case optimal", "最优性"],
+        ["auxiliary exponent", "power-law auxiliary"],
+        ["(tau-1)/(2 theta)", "balance exponent"],
+        ["step ceiling", "counterexample"]
+      ]
+    },
+    {
+      "id": "P3.3",
+      "raw_seed_id": "R3",
+      "primary_mechanism_id": "M5",
+      "supporting_mechanism_ids": ["M1"],
+      "oracle_status": "paper_resolved",
+      "title": "Generic-Tau Schedule Transfer",
+      "display_title_zh": "一般 tau 的步长迁移定理",
+      "statement": "Transfer any valid scalar schedule comparison theorem through the nonlinear PL reduction using the effective exponents rho and omega.",
+      "assumptions": [
+        "the nonlinear-to-linear reduction is valid",
+        "the selected schedule satisfies the scalar comparison theorem"
+      ],
+      "target_conclusion": [
+        "a finite-time nonlinear-recursion bound parameterized by rho=2 theta/((2 theta-1)tau+1) and omega=(tau-1)/((2 theta-1)tau+1)"
+      ],
+      "allowed_outcomes": ["transfer proof", "counterexample to a claimed schedule", "additional schedule condition"],
+      "concept_groups": [
+        ["generic tau", "arbitrary tau"],
+        ["schedule transfer", "transfer theorem"],
+        ["rho", "omega"],
+        ["nonlinear-to-linear", "scalar comparison"]
+      ]
+    },
+    {
+      "id": "P4.1",
+      "raw_seed_id": "R4",
+      "primary_mechanism_id": "M1",
+      "supporting_mechanism_ids": ["M5"],
+      "oracle_status": "paper_resolved",
+      "title": "Subcritical and Critical Polynomial Regimes",
+      "display_title_zh": "次临界与临界多项式分区",
+      "statement": "Prove finite-time rates for p<rho and p=rho by applying polynomial comparison to the balanced reduced recursion.",
+      "assumptions": [
+        "alpha_k=alpha/(k+gamma)^p",
+        "the tangent-balanced reduction holds",
+        "p<=rho and initialization satisfies the explicit comparison conditions"
+      ],
+      "target_conclusion": [
+        "for p<rho, a principal rate exponent p(tau-1)/(2 theta)",
+        "for p=rho, the critical exponent omega=(tau-1)/((2 theta-1)tau+1), with an explicit initial transient"
+      ],
+      "allowed_outcomes": ["proof", "parameter-bound correction", "counterexample"],
+      "concept_groups": [
+        ["p<rho", "subcritical"],
+        ["p=rho", "critical"],
+        ["p(tau-1)/(2 theta)", "subcritical exponent"],
+        ["omega", "critical exponent"],
+        ["initial transient", "polynomial comparison"]
+      ]
+    },
+    {
+      "id": "P4.2",
+      "raw_seed_id": "R4",
+      "primary_mechanism_id": "M6",
+      "supporting_mechanism_ids": ["M5"],
+      "oracle_status": "paper_resolved",
+      "title": "Supercritical Polynomial Auxiliary Redesign",
+      "display_title_zh": "超临界多项式辅助序列重构",
+      "statement": "For rho<p<1, prove that an algebraic auxiliary restoring inverse-linear contraction yields the correct polynomial rate.",
+      "assumptions": [
+        "theta>1/2, rho<p<1, and alpha_k=alpha/(k+gamma)^p",
+        "parameters make the positive drift and noise terms dominated by the redesigned comparison recursion"
+      ],
+      "target_conclusion": [
+        "using u_k=(k+gamma)^(-(1-p)/(2 theta-1)), obtain rate exponent (1-p)/(2 theta-1) plus a faster initial transient"
+      ],
+      "allowed_outcomes": ["proof", "counterexample", "minimal parameter repair"],
+      "concept_groups": [
+        ["rho<p<1", "supercritical"],
+        ["algebraic auxiliary", "(k+gamma)"],
+        ["inverse-linear", "1/k contraction"],
+        ["(1-p)/(2 theta-1)", "rate exponent"]
+      ]
+    },
+    {
+      "id": "P4.3",
+      "raw_seed_id": "R4",
+      "primary_mechanism_id": "M6",
+      "supporting_mechanism_ids": ["M1"],
+      "oracle_status": "paper_resolved",
+      "title": "Logarithmic Boundary at p=1",
+      "display_title_zh": "p=1 的对数边界",
+      "statement": "Prove the logarithmic convergence law at p=1 by constructing a logarithmic auxiliary and a comparison ratio convex in k+gamma.",
+      "assumptions": [
+        "theta>1/2 and alpha_k=alpha/(k+gamma)",
+        "alpha and gamma satisfy the critical comparison conditions"
+      ],
+      "target_conclusion": [
+        "a principal rate log(k+gamma)^(-1/(2 theta-1))",
+        "an initial transient proportional to [log(k+gamma)/log(gamma)]^(-alpha theta ell_2)"
+      ],
+      "allowed_outcomes": ["proof", "boundary counterexample", "corrected initialization threshold"],
+      "concept_groups": [
+        ["p=1", "boundary"],
+        ["logarithmic auxiliary", "log(k+gamma)"],
+        ["1/(2 theta-1)", "logarithmic rate"],
+        ["initial transient", "log ratio"]
+      ]
+    },
+    {
+      "id": "P5.1",
+      "raw_seed_id": "R5",
+      "primary_mechanism_id": "M7",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "paper_resolved",
+      "title": "SGD and RR Master-Recursion Adapter",
+      "display_title_zh": "SGD/RR 主递推适配定理",
+      "statement": "Derive the common nonlinear objective-gap recursion for SGD and random reshuffling under smoothness, variance-growth, and PL assumptions.",
+      "assumptions": [
+        "the objective satisfies a (theta,mu)-PL condition",
+        "SGD uses an unbiased gradient with variance growth, or RR uses smooth finite-sum components and uniform independent permutations",
+        "the step size lies in the descent range"
+      ],
+      "target_conclusion": [
+        "SGD fits the master recursion with tau=2 and explicit coefficients",
+        "RR fits the same recursion with tau=3 and explicit N-dependent coefficients"
+      ],
+      "allowed_outcomes": ["proof", "counterexample under weakened sampling", "corrected descent assumptions"],
+      "concept_groups": [
+        ["SGD", "unbiased gradient"],
+        ["random reshuffling", "RR"],
+        ["master recursion", "objective gap"],
+        ["tau=2", "tau=3"],
+        ["N-dependent", "variance growth"]
+      ]
+    },
+    {
+      "id": "P5.2",
+      "raw_seed_id": "R5",
+      "primary_mechanism_id": "M7",
+      "supporting_mechanism_ids": ["M5", "M1"],
+      "oracle_status": "paper_resolved",
+      "title": "Sampling-Mode Schedule Transfer",
+      "display_title_zh": "采样模式的步长迁移",
+      "statement": "Use only the master-recursion interface to transfer constant, polynomial, exponential, and cosine scalar bounds to both SGD and RR.",
+      "assumptions": [
+        "the algorithm-specific master recursion and nonlinear reduction hold",
+        "the selected schedule satisfies its scalar comparison conditions"
+      ],
+      "target_conclusion": [
+        "SGD rates obtained from tau=2 and RR rates obtained from tau=3 without redoing the core recursion proof",
+        "explicit rho, omega, noise, and N dependence"
+      ],
+      "allowed_outcomes": ["uniform transfer proof", "schedule-specific obstruction", "missing algorithmic assumption"],
+      "concept_groups": [
+        ["sampling-mode transfer", "SGD and RR"],
+        ["constant", "polynomial"],
+        ["exponential", "cosine"],
+        ["tau=2", "tau=3"],
+        ["rho", "omega", "N dependence"]
+      ]
+    },
+    {
+      "id": "P5.3",
+      "raw_seed_id": "R5",
+      "primary_mechanism_id": "M7",
+      "supporting_mechanism_ids": ["M3"],
+      "oracle_status": "mixed",
+      "title": "When Does the RR Advantage Persist?",
+      "display_title_zh": "随机重排优势何时保持",
+      "statement": "Classify when the higher-order RR stochastic error yields a genuine terminal-rate advantage and when schedule or endpoint effects erase it.",
+      "assumptions": [
+        "SGD and RR satisfy their respective master recursions on the same PL landscape",
+        "the comparison is made at a fixed and explicit work normalization"
+      ],
+      "target_conclusion": [
+        "a regime table in theta, schedule, K, and N for strict RR advantage, equal order, or collapsed advantage",
+        "matching examples or an obstruction to a universal comparison"
+      ],
+      "allowed_outcomes": ["classification theorem", "counterexample", "partial regime result"],
+      "concept_groups": [
+        ["RR advantage", "reshuffling advantage"],
+        ["higher-order error", "tau=3"],
+        ["N", "work normalization"],
+        ["persist", "collapse", "equal order"],
+        ["schedule", "endpoint"]
+      ]
+    },
+    {
+      "id": "P6.1",
+      "raw_seed_id": "R6",
+      "primary_mechanism_id": "M9",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "paper_resolved",
+      "title": "Landscape-Uniform Exponential Tuning",
+      "display_title_zh": "指数步长的景观统一调参",
+      "statement": "Prove that one fixed exponential schedule exponent attains the optimal landscape-dependent rate exponent across the full PL range, up to logarithmic factors.",
+      "assumptions": [
+        "theta is unknown in [1/2,1]",
+        "the exponential finite-time theorem holds with an admissible initial step",
+        "the schedule exponent is fixed independently of theta"
+      ],
+      "target_conclusion": [
+        "p=1 satisfies p>=rho_s(theta) for all theta and yields rate [log(K/beta)/K]^omega_s(theta)",
+        "a scoped comparison showing where polynomial, constant, and cosine optimal tuning depends on theta"
+      ],
+      "allowed_outcomes": ["proof", "counterexample at a boundary", "corrected schedule-family scope"],
+      "concept_groups": [
+        ["landscape adaptivity", "unknown theta"],
+        ["fixed p=1", "independent of theta"],
+        ["rho_s", "omega_s"],
+        ["log(K/beta)/K", "optimal rate"],
+        ["polynomial", "constant", "cosine"]
+      ]
+    },
+    {
+      "id": "P6.2",
+      "raw_seed_id": "R6",
+      "primary_mechanism_id": "M8",
+      "supporting_mechanism_ids": [],
+      "oracle_status": "paper_resolved",
+      "title": "Cumulative-Step Noise-Free PL Theorem",
+      "display_title_zh": "累计步长控制的无噪 PL 定理",
+      "statement": "Prove exact deterministic PL convergence bounds controlled by cumulative step mass for both the linear and nonlinear PL regimes.",
+      "assumptions": [
+        "gradient descent uses alpha_k<=1/L",
+        "the objective satisfies the (theta,mu)-PL condition"
+      ],
+      "target_conclusion": [
+        "for theta=1/2, a_K<=a_0 exp(-mu sum alpha_k)",
+        "for theta>1/2, a_K<=[a_0^(1-2 theta)+(2 theta-1)mu sum alpha_k]^(-1/(2 theta-1))"
+      ],
+      "allowed_outcomes": ["proof", "counterexample under relaxed smoothness", "corrected descent range"],
+      "concept_groups": [
+        ["cumulative step", "sum alpha_k"],
+        ["noise-free", "deterministic"],
+        ["theta=1/2", "exponential bound"],
+        ["theta>1/2", "power bound"],
+        ["PL", "gradient descent"]
+      ]
+    },
+    {
+      "id": "P6.3",
+      "raw_seed_id": "R6",
+      "primary_mechanism_id": "M8",
+      "supporting_mechanism_ids": ["M9"],
+      "oracle_status": "mixed",
+      "title": "Noisy-to-Noiseless Schedule Adaptivity",
+      "display_title_zh": "从有噪调参到无噪适应性",
+      "statement": "Compare cumulative step mass under noisy-optimal tuning and classify which schedule families remain near-optimal after the noise vanishes.",
+      "assumptions": [
+        "each schedule uses parameters selected for its noisy finite-time guarantee",
+        "the deterministic cumulative-step theorem is used without retuning"
+      ],
+      "target_conclusion": [
+        "exponential schedules retain near-linear cumulative step mass up to a logarithm",
+        "within the four analyzed families, cosine, constant, and polynomial noisy tuning has sublinear cumulative mass",
+        "a proof, counterexample, or extension for broader schedule families"
+      ],
+      "allowed_outcomes": ["scoped adaptivity theorem", "counterexample family", "broader classification"],
+      "concept_groups": [
+        ["noisy-to-noiseless", "without retuning"],
+        ["cumulative step mass", "sum alpha_k"],
+        ["exponential", "near-linear"],
+        ["cosine", "constant", "polynomial"],
+        ["noise adaptivity", "classification"]
+      ]
+    }
+  ]
+}

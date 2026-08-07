@@ -1,0 +1,97 @@
+{
+  "full_graph_discovery": {
+    "raw_seed_ids": ["R1", "R2", "R3", "R4", "R5", "R6"],
+    "mechanism_ids": ["M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9"],
+    "problem_ids": ["P1.1", "P1.2", "P1.3", "P1.4", "P2.1", "P2.2", "P2.3", "P3.1", "P3.2", "P3.3", "P4.1", "P4.2", "P4.3", "P5.1", "P5.2", "P5.3", "P6.1", "P6.2", "P6.3"]
+  },
+  "seed_schedule_comparison": {
+    "raw_seed_ids": ["R1"],
+    "mechanism_ids": ["M1", "M2", "M3", "M4"],
+    "problem_ids": ["P1.1", "P1.2", "P1.3", "P1.4"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "seed_endpoint_schedules": {
+    "raw_seed_ids": ["R2"],
+    "mechanism_ids": ["M1", "M2", "M3"],
+    "problem_ids": ["P2.1", "P2.2", "P2.3"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "seed_nonlinear_pl": {
+    "raw_seed_ids": ["R3"],
+    "mechanism_ids": ["M1", "M5"],
+    "problem_ids": ["P3.1", "P3.2", "P3.3"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "seed_polynomial_phase": {
+    "raw_seed_ids": ["R4"],
+    "mechanism_ids": ["M1", "M5", "M6"],
+    "problem_ids": ["P4.1", "P4.2", "P4.3"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "seed_sgd_rr_bridge": {
+    "raw_seed_ids": ["R5"],
+    "mechanism_ids": ["M1", "M3", "M5", "M7"],
+    "problem_ids": ["P5.1", "P5.2", "P5.3"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "seed_adaptivity": {
+    "raw_seed_ids": ["R6"],
+    "mechanism_ids": ["M8", "M9"],
+    "problem_ids": ["P6.1", "P6.2", "P6.3"],
+    "weights": {"raw_seed_semantics": 0.05, "mechanism_semantics": 0.35, "semi_open_problem_semantics": 0.35, "lineage": 0.2, "theoremization_contract": 0.05}
+  },
+  "mechanism_ratio_envelope": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M1"],
+    "problem_ids": ["P1.1", "P1.2", "P4.1"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_coordinate_reparameterization": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M2"],
+    "problem_ids": ["P2.1", "P2.3"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_prefix_tail": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M3"],
+    "problem_ids": ["P1.3", "P2.2"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_initial_forgetting": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M4"],
+    "problem_ids": ["P1.4"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_tangent_balance": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M5"],
+    "problem_ids": ["P3.1", "P3.2", "P3.3"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_regime_auxiliary": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M6"],
+    "problem_ids": ["P4.2", "P4.3"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_algorithm_adapter": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M7"],
+    "problem_ids": ["P5.1", "P5.2", "P5.3"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_cumulative_step": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M8"],
+    "problem_ids": ["P6.2", "P6.3"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  },
+  "mechanism_uniform_exponent": {
+    "raw_seed_ids": [],
+    "mechanism_ids": ["M9"],
+    "problem_ids": ["P6.1"],
+    "weights": {"raw_seed_semantics": 0.0, "mechanism_semantics": 0.1, "semi_open_problem_semantics": 0.55, "lineage": 0.25, "theoremization_contract": 0.1}
+  }
+}
